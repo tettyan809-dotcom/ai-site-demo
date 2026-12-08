@@ -2,6 +2,11 @@
 
 Claude Code・Codex・ChatGPT のどれが作業しても、このファイルに従う。各 AI 用の入口は `CLAUDE.md`（Claude Code）と `AGENTS.md`（Codex）で、中身はここに集める。
 
+## 各 AI の担当（2026-12-08 時点）
+- ChatGPT：GitHub 連携（ChatGPT Codex Connector、ai-site-demo のみ）で読み取り・調査・設計・確認。通常チャットからは書き込めない。
+- Claude Code：実装・検査・コミット・公開・公開後の確認。
+- Codex：同じ連携で書き込みできる可能性がある（未確認）。使うときもこのファイルに従う。
+
 ## 対象
 - 静的サイト（HTML / CSS / JavaScript）のみ。正本は GitHub の `main`。
 - 公開：GitHub Pages（main の直下）。URL：https://tettyan809-dotcom.github.io/ai-site-demo/
@@ -41,4 +46,5 @@ Claude Code・Codex・ChatGPT のどれが作業しても、このファイル�
 |---|---|---|---|---|
 | 2026-12-08 | Claude Code | 最初の確認ページ（CA-20261208-CC-01）を作成・公開 | fbefdd0 | 公開処理 success（run 47996989783）、公開URL HTTP 200・確認ID表示を確認 |
 | 2026-12-08 | Claude Code | 運用ルール・検査スクリプト・停止スイッチを追加 | 9317360 | 公開処理 success（run 47997163259）。検査スクリプトが自分自身を秘密情報と誤検出 |
-| 2026-12-08 | Claude Code | 検査スクリプトの誤検出を修正（自分自身を検査対象から外す） | （このコミット） | 公開後に scripts/check.sh --live で確認 |
+| 2026-12-08 | Claude Code | 検査スクリプトの誤検出を修正（自分自身を検査対象から外す） | ded5b0b | 公開処理 success（run 47997293434）、check.sh --live 合格 |
+| 2026-12-08 | ChatGPT | GitHub 連携（ChatGPT Codex Connector、範囲は ai-site-demo のみ）で index.html と本書を読み取り | なし（読み取りのみ） | 本人の報告で確認ID・要約の読み取りに成功。ChatGPT の通常チャットは読み取りのみで、書き込み・公開は Claude Code が担当 |
