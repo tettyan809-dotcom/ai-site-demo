@@ -13,7 +13,7 @@ for f in $(git ls-files '*.html'); do
   grep -qi '<title>' "$f" || fail "$f に title がない"
 done
 # 秘密情報らしきものが入っていないか
-if git ls-files | xargs grep -nIE '(ghp_|github_pat_|sk-[A-Za-z0-9]{20}|BEGIN (RSA|OPENSSH) PRIVATE KEY)' 2>/dev/null; then fail "秘密情報らしき文字列"; fi
+if git ls-files | grep -v '^scripts/check.sh$' | xargs grep -nIE '(ghp_|github_pat_|sk-[A-Za-z0-9]{20}|BEGIN (RSA|OPENSSH) PRIVATE KEY)' 2>/dev/null; then fail "秘密情報らしき文字列"; fi
 echo "OK: 公開前の検査"
 if [ "$1" = "--live" ]; then
   MARK=$(sed -n 's/.*id="marker">\([^<]*\)<.*/\1/p' index.html)
